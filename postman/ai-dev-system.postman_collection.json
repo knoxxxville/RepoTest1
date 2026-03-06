@@ -1,0 +1,130 @@
+{
+	"info": {
+		"name": "OpenAPI definition",
+		"description": {
+		    "content": "",
+		    "type": "text/markdown"
+		},
+		"version": "v0",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+	        {
+	            "name": "health-controller",
+	            "item": [
+	                        {
+    "name": "/health",
+                "description": "",
+                 "item": [
+                            {
+                                "name": "health",
+                                "request": {
+    "method": "GET",
+    "header": [
+        {
+        "key": "Accept",
+        "value": "*/*",
+        "description": "",
+        "disabled": false
+        }
+    ],
+    "body": {
+    "mode": "raw",
+    "raw": "",
+    "options": {
+    "raw": {
+    "language": "json"
+    }
+    }
+    },
+    "url": {
+    "raw": "{{baseUrl}}/health",
+    "host": [
+    "{{baseUrl}}"
+    ],
+    "path": [
+        "health"
+    ],
+    "variable": [
+    ],
+    "query": [
+    ]
+    },
+    "description": ""
+}
+                                ,"response": [
+                            ]
+                            }
+                            ]
+                        }
+	                    ]
+	        },
+	        {
+	            "name": "Debit Cards",
+	            "item": [
+	                        {
+    "name": "/api/debit-cards/issue",
+                "description": "Emite una tarjeta de débito para el cliente indicado. Valida: existencia del cliente, ausencia de tarjeta activa y canal válido. Soporta idempotencia mediante requestId.",
+                 "item": [
+                            {
+                                "name": "Ejemplo válido",
+                                "request": {
+    "method": "POST",
+    "header": [
+        {
+        "key": "Content-Type",
+        "value": "application/json",
+        "description": "",
+        "disabled": false
+        },
+        {
+        "key": "Accept",
+        "value": "application/json",
+        "description": "",
+        "disabled": false
+        }
+    ],
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"customerId\" : \"550e8400-e29b-41d4-a716-446655440000\",\n  \"documentNumber\" : \"12345678A\",\n  \"channel\" : \"MOBILE_APP\",\n  \"requestId\" : \"660e8400-e29b-41d4-a716-446655440001\"\n}",
+    "options": {
+    "raw": {
+    "language": "json"
+    }
+    }
+    },
+    "url": {
+    "raw": "{{baseUrl}}/api/debit-cards/issue",
+    "host": [
+    "{{baseUrl}}"
+    ],
+    "path": [
+        "api",
+        "debit-cards",
+        "issue"
+    ],
+    "variable": [
+    ],
+    "query": [
+    ]
+    },
+    "description": "Emite una tarjeta de débito para el cliente indicado. Valida: existencia del cliente, ausencia de tarjeta activa y canal válido. Soporta idempotencia mediante requestId."
+}
+                                ,"response": [
+                            ]
+                            }
+                            ]
+                        }
+	                    ]
+	        }
+    ],
+    
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+        }
+	]
+}
+
